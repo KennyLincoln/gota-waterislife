@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-i18n="meta.title">WATERisLIFE | Conversa con Gota y ayuda a llevar agua segura</title>
+  <meta name="description" data-i18n-attr="content:meta.description" content="WATERisLIFE lleva agua potable segura a comunidades de África y América Latina. Pregúntale a Gota cómo trabajamos y cómo puedes donar.">
+  <meta name="theme-color" content="#0c2232">
+  <meta property="og:title" content="WATERisLIFE | Conversa con Gota">
+  <meta property="og:description" content="Pregúntale a Gota cómo WATERisLIFE lleva agua segura a más de 190.000 personas y cómo puedes ayudar.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="assets/fotos/portada.jpg">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700;900&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS v4 por CDN: compila las clases en el navegador, sin build. -->
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <style type="text/tailwindcss">
+    /* Paleta y tipografía tomadas de la página de referencia de WATERisLIFE. */
+    @theme {
+      --font-sans: "Lato", ui-sans-serif, system-ui, sans-serif;
+      --color-hero: oklch(24% .045 240);
+      --color-hero-foreground: oklch(99% .002 230);
+      --color-background: oklch(98% .004 230);
+      --color-foreground: oklch(24% .045 240);
+      --color-primary: oklch(68% .13 230);
+      --color-primary-strong: oklch(58% .13 232);
+      --color-secondary: oklch(84% .055 225);
+      --color-secondary-strong: oklch(33% .055 240);
+      --color-muted: oklch(95.5% .009 230);
+      --color-muted-foreground: oklch(52% .035 235);
+      --color-accent: oklch(95% .025 225);
+      --color-border: oklch(88% .015 230);
+      --color-card: oklch(100% 0 0);
+    }
+    @layer components {
+      .eyebrow { @apply text-[11px] font-black uppercase tracking-[0.18em]; }
+      .btn-primary { @apply inline-flex items-center justify-center gap-2 rounded-full bg-primary px-6 py-3 text-sm font-bold text-hero transition-colors hover:bg-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary; }
+      .btn-ghost { @apply inline-flex items-center justify-center gap-2 rounded-full border border-white/30 px-6 py-3 text-sm font-bold text-hero-foreground transition-colors hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary; }
+    }
+    @keyframes gota-bounce { 0%, 80%, 100% { transform: translateY(0); opacity: .4 } 40% { transform: translateY(-4px); opacity: 1 } }
+    .typing span { animation: gota-bounce 1.2s infinite ease-in-out; }
+    .typing span:nth-child(2) { animation-delay: .15s; }
+    .typing span:nth-child(3) { animation-delay: .3s; }
+    @keyframes msg-in { from { opacity: 0; transform: translateY(6px) } to { opacity: 1; transform: none } }
+    .msg-in { animation: msg-in .25s ease-out; }
+    @media (prefers-reduced-motion: reduce) { .typing span, .msg-in { animation: none; } }
+  </style>
+</head>
+
+<body class="bg-background font-sans text-foreground antialiased">
+  <a href="#chat-input" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-primary focus:px-4 focus:py-2 focus:text-hero" data-i18n="skip">Ir al chat</a>
+
+  <!-- Encabezado -->
+  <header class="sticky top-0 z-40 bg-hero/95 text-hero-foreground backdrop-blur">
+    <div class="mx-auto flex h-16 max-w-[1200px] items-center justify-between gap-4 px-5 md:px-8">
+      <a href="#inicio" class="flex items-center text-2xl font-black tracking-tight" aria-label="WATERisLIFE, inicio" data-i18n-attr="aria-label:logo">
+        WATER<span class="relative mx-0.5 inline-flex size-6 items-center justify-center rounded-full rounded-tr-none bg-primary text-[11px] font-black italic text-hero rotate-[-45deg]"><span class="rotate-45">is</span></span>LIFE
+      </a>
+      <nav class="hidden items-center gap-8 text-sm font-bold text-hero-foreground/70 md:flex" aria-label="Principal" data-i18n-attr="aria-label:nav.label">
+        <a href="#chat" class="transition-colors hover:text-hero-foreground" data-i18n="nav.chat">Pregúntale a Gota</a>
+        <a href="#impacto" class="transition-colors hover:text-hero-foreground" data-i18n="nav.impact">Impacto</a>
+        <a href="#historias" class="transition-colors hover:text-hero-foreground" data-i18n="nav.stories">Historias</a>
+        <a href="#donar" class="transition-colors hover:text-hero-foreground" data-i18n="nav.help">Cómo ayudar</a>
+      </nav>
+      <div class="flex items-center gap-2">
+        <button id="lang-toggle" type="button" class="rounded-full border border-white/30 px-3 py-2 text-xs font-black tracking-wider text-hero-foreground transition-colors hover:bg-white/10" aria-label="Read in English" title="Read in English">EN</button>
+        <a data-donate href="https://waterislife.org/donate/" target="_blank" rel="noopener" class="btn-primary !px-5 !py-2.5" data-i18n="donate">Donar</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="inicio">
+    <!-- Portada con el chat -->
+    <section class="relative overflow-hidden bg-hero text-hero-foreground">
+      <!-- Foto de portada: assets/fotos/portada.jpg (si falta, queda el fondo azul). -->
+      <img src="assets/fotos/portada.jpg" alt="" class="pointer-events-none absolute inset-0 h-full w-full max-w-none object-cover object-[50%_35%] opacity-90 lg:left-[-40%] lg:w-[140%]" onerror="this.remove()">
+      <div class="pointer-events-none absolute inset-0 bg-gradient-to-r from-hero/90 via-hero/55 to-hero/15 lg:from-hero/70 lg:via-hero/45 lg:to-hero/60" aria-hidden="true"></div>
+      <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-hero via-transparent to-hero/20" aria-hidden="true"></div>
+      <svg class="pointer-events-none absolute inset-x-0 bottom-0 h-40 w-full text-primary/10" viewBox="0 0 1440 160" preserveAspectRatio="none" aria-hidden="true">
+        <path fill="currentColor" d="M0 96c120-32 240-48 360-32s240 64 360 64 240-48 360-64 240 0 360 32v64H0z"/>
+        <path fill="currentColor" d="M0 128c160-24 320-24 480 0s320 24 480 0 320-24 480 0v32H0z"/>
+      </svg>
+      <div class="pointer-events-none absolute -right-40 -top-40 size-[34rem] rounded-full bg-primary/15 blur-3xl" aria-hidden="true"></div>
+
+      <div class="relative mx-auto grid max-w-[1200px] grid-cols-1 gap-10 px-5 pb-16 pt-12 md:px-8 md:pb-24 md:pt-20 lg:grid-cols-[1fr_minmax(0,34rem)] lg:items-center">
+        <div class="min-w-0">
+          <p class="eyebrow text-secondary" data-i18n="hero.eyebrow">WATERisLIFE · Agua segura junto a las comunidades</p>
+          <h1 class="mt-5 max-w-[16ch] text-[clamp(2.35rem,5.5vw,4.5rem)] font-black leading-[1.02]" data-i18n="hero.title">El agua no es un recurso. Es vida.</h1>
+          <p class="mt-6 max-w-[48ch] text-lg leading-relaxed text-hero-foreground/85" data-i18n-html="hero.lead">WATERisLIFE lleva agua potable segura, baños e higiene a comunidades de África y América Latina, y se queda para que todo siga funcionando. <strong class="text-hero-foreground">Gota</strong> te guía: te cuenta cada proyecto con los documentos oficiales y te muestra cómo ayudar.</p>
+          <div class="mt-8 flex flex-wrap gap-3">
+            <a href="#chat" data-focus-chat class="btn-primary"><span data-i18n="hero.cta">Conversar con Gota</span>
+              <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+            <a href="#donar" class="btn-ghost" data-i18n="hero.help">Quiero ayudar</a>
+          </div>
+          <p class="mt-8 flex items-center gap-2 text-sm text-hero-foreground/60">
+            <svg class="size-4 text-secondary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg>
+            <span data-i18n="hero.trust">Gota responde con los documentos oficiales de WATERisLIFE y nunca te pedirá datos de pago.</span>
+          </p>
+        </div>
+
+        <!-- Chat -->
+        <section id="chat" class="min-w-0 scroll-mt-20" aria-label="Chat con Gota, guía de WATERisLIFE" data-i18n-attr="aria-label:chat.label">
+          <div class="flex h-[min(40rem,calc(100svh-6rem))] min-h-[30rem] flex-col overflow-hidden rounded-3xl bg-card text-foreground shadow-2xl shadow-black/30 ring-1 ring-white/10">
+            <div class="flex items-center gap-3 border-b border-border px-5 py-4">
+              <div class="flex size-10 shrink-0 items-center justify-center rounded-full bg-accent" aria-hidden="true">
+                <svg class="size-6" viewBox="0 0 32 32"><path fill="oklch(68% .13 230)" d="M16 2S6 13.5 6 20a10 10 0 0 0 20 0C26 13.5 16 2 16 2z"/><circle cx="12.5" cy="19" r="1.4" fill="#0c2232"/><circle cx="19.5" cy="19" r="1.4" fill="#0c2232"/><path d="M12.5 23c2 1.6 5 1.6 7 0" stroke="#0c2232" stroke-width="1.5" fill="none" stroke-linecap="round"/></svg>
+              </div>
+              <div class="min-w-0 flex-1">
+                <p class="font-black leading-tight">Gota</p>
+                <p class="truncate text-xs text-muted-foreground" data-i18n="chat.subtitle">Tu guía en WATERisLIFE</p>
+              </div>
+              <span id="api-status" class="inline-flex items-center gap-1.5 rounded-full bg-muted px-2.5 py-1 text-xs font-bold text-muted-foreground" role="status">
+                <span class="size-2 rounded-full bg-muted-foreground/50" data-dot></span><span data-label>Conectando…</span>
+              </span>
+              <button id="chat-reset" type="button" class="rounded-full p-2 text-muted-foreground transition-colors hover:bg-muted hover:text-foreground" title="Nueva conversación" aria-label="Nueva conversación" data-i18n-attr="title:chat.reset;aria-label:chat.reset">
+                <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+              </button>
+            </div>
+
+            <div id="chat-log" class="flex-1 space-y-4 overflow-y-auto overscroll-contain bg-background px-4 py-5 sm:px-5" role="log" aria-live="polite" aria-relevant="additions"></div>
+
+            <div id="chat-suggestions" class="flex [&[hidden]]:hidden flex-wrap gap-2 border-t border-border bg-card px-4 pt-3 pb-2 sm:px-5" aria-label="Preguntas sugeridas" data-i18n-attr="aria-label:chat.suggestions"></div>
+
+            <form id="chat-form" class="bg-card px-4 pb-4 pt-2 sm:px-5" novalidate>
+              <div class="flex items-end gap-2 rounded-2xl border border-border bg-background p-1.5 pl-4 transition-colors focus-within:border-primary focus-within:ring-2 focus-within:ring-primary/25">
+                <label for="chat-input" class="sr-only" data-i18n="chat.inputLabel">Escribe tu pregunta para Gota</label>
+                <textarea id="chat-input" rows="1" maxlength="500" placeholder="Pregunta lo que quieras sobre WATERisLIFE…" data-i18n-attr="placeholder:chat.placeholder" class="max-h-32 min-h-[2.5rem] flex-1 resize-none bg-transparent py-2 text-[15px] leading-6 outline-none placeholder:text-muted-foreground"></textarea>
+                <button id="chat-send" type="submit" class="flex size-10 shrink-0 items-center justify-center rounded-xl bg-primary text-hero transition-colors hover:bg-primary-strong hover:text-hero-foreground disabled:cursor-not-allowed disabled:opacity-40" aria-label="Enviar pregunta" data-i18n-attr="aria-label:chat.send">
+                  <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+                </button>
+              </div>
+              <div class="mt-2 flex items-center justify-between gap-3 px-1 text-[11px] text-muted-foreground">
+                <span data-i18n="chat.footnote">Gota solo informa. Donar siempre se hace en la página oficial.</span>
+                <span id="chat-counter" class="tabular-nums" aria-live="off">0/500</span>
+              </div>
+            </form>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <!-- Impacto -->
+    <section id="impacto" class="scroll-mt-16 bg-background px-5 py-16 md:px-8 md:py-24">
+      <div class="mx-auto max-w-[1200px]">
+        <!-- Contexto mundial: Greenwood et al., Science, agosto de 2024 (agua potable segura en países de ingresos bajos y medios). -->
+        <div class="mb-14 grid gap-6 rounded-3xl bg-hero p-8 text-hero-foreground ring-1 ring-primary/30 md:grid-cols-[auto_1fr] md:items-center md:gap-10 md:p-10">
+          <p class="text-[clamp(2.75rem,7vw,4.5rem)] font-black leading-none text-primary" data-i18n="science.num">4.400 millones</p>
+          <div>
+            <p class="text-lg font-bold md:text-xl" data-i18n="science.text">de personas en países de ingresos bajos y medios no tienen agua potable segura.</p>
+            <p class="mt-2 text-hero-foreground/75" data-i18n="science.sub">El doble de lo que se estimaba antes.</p>
+            <p class="mt-4 text-xs font-bold uppercase tracking-wider text-secondary" data-i18n="science.source">Fuente: Science, 2024</p>
+          </div>
+        </div>
+        <p class="eyebrow text-primary-strong" data-i18n="impact.eyebrow">Nuestro impacto</p>
+        <h2 class="mt-4 max-w-[22ch] text-[clamp(1.9rem,3.5vw,3rem)] font-black leading-tight" data-i18n="impact.title">Lo que ya se logró junto a las comunidades</h2>
+        <div class="relative mt-10 aspect-[4/3] overflow-hidden rounded-3xl bg-muted sm:aspect-[16/7] lg:aspect-[21/8]">
+          <img src="assets/fotos/impacto.jpg" alt="Una niña y su familia aprenden a usar un filtro de balde junto al equipo de WATERisLIFE" data-i18n-attr="alt:impact.photo" loading="lazy" class="size-full object-cover object-[50%_55%]" onerror="this.remove()">
+        </div>
+        <!-- Cifras: informes oficiales de WATERisLIFE -->
+        <dl class="mt-6 grid gap-px overflow-hidden rounded-3xl bg-border sm:grid-cols-2 lg:grid-cols-4">
+          <div class="bg-card p-8">
+            <dt class="text-sm text-muted-foreground" data-i18n="impact.people">Personas con agua segura desde 2020</dt>
+            <dd class="mt-3 text-5xl font-black text-hero" data-i18n="impact.190k">190.000+</dd>
+          </div>
+          <div class="bg-card p-8">
+            <dt class="text-sm text-muted-foreground" data-i18n="impact.countries">Países donde ha trabajado</dt>
+            <dd class="mt-3 text-5xl font-black text-hero">13</dd>
+          </div>
+          <div class="bg-card p-8">
+            <dt class="text-sm text-muted-foreground" data-i18n="impact.2025">Personas beneficiadas en 2025, en 6 países</dt>
+            <dd class="mt-3 text-5xl font-black text-hero" data-i18n="impact.11990">11.990</dd>
+          </div>
+          <div class="bg-card p-8">
+            <dt class="text-sm text-muted-foreground" data-i18n="impact.offices">Oficinas en Chile, Kenia y México</dt>
+            <dd class="mt-3 text-5xl font-black text-hero">3</dd>
+          </div>
+        </dl>
+
+        <!-- Meta 2030 (informe 2023): 190.000 de 1.000.000 = 19 % -->
+        <div class="mt-6 rounded-3xl bg-card p-8 ring-1 ring-border">
+          <div class="flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <p class="eyebrow text-primary-strong" data-i18n="goal.eyebrow">Meta 2030</p>
+              <p class="mt-2 text-xl font-black md:text-2xl" data-i18n="goal.title">1.000.000 de personas con agua potable segura</p>
+            </div>
+            <p class="text-sm text-muted-foreground" data-i18n-html="goal.now"><strong class="text-foreground">190.000+</strong> ya la tienen</p>
+          </div>
+          <div class="mt-5 h-3 overflow-hidden rounded-full bg-muted" role="progressbar" aria-valuemin="0" aria-valuemax="1000000" aria-valuenow="190000" aria-label="Avance hacia la meta 2030" data-i18n-attr="aria-label:goal.bar">
+            <div class="h-full w-[19%] rounded-full bg-gradient-to-r from-primary to-primary-strong"></div>
+          </div>
+          <p class="mt-3 text-sm text-muted-foreground" data-i18n="goal.note">Cada donación acerca a una comunidad más a esa meta.</p>
+        </div>
+        <div class="mt-12 grid gap-8 rounded-3xl bg-hero p-8 text-hero-foreground md:grid-cols-[1.2fr_1fr] md:p-12">
+          <div>
+            <p class="eyebrow text-secondary" data-i18n="why.eyebrow">Por qué es distinto</p>
+            <p class="mt-4 text-2xl font-black leading-snug md:text-3xl" data-i18n="why.title">Entre el 30% y el 50% de los proyectos de agua fracasan en el mundo.</p>
+          </div>
+          <div class="space-y-4 text-hero-foreground/75">
+            <p data-i18n="why.p1">No por falta de dinero, sino por falta de compromiso a largo plazo, de apropiación comunitaria y de buena planificación.</p>
+            <p class="font-bold text-hero-foreground" data-i18n="why.p2">Por eso WATERisLIFE se queda: escucha a cada comunidad y construye con ella, para que el agua siga llegando por años.</p>
+            <button type="button" data-ask="¿Cómo trabaja WATERisLIFE con las comunidades?" data-i18n-attr="data-ask:why.q" data-i18n="why.ask" class="inline-flex items-center gap-2 text-sm font-bold text-secondary underline-offset-4 hover:underline">Pregúntale a Gota cómo lo hacemos →</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- Historias: fotos en assets/fotos/ (si falta una, queda un fondo de color) -->
+    <section id="historias" class="scroll-mt-16 bg-background px-5 pb-16 md:px-8 md:pb-24">
+      <div class="mx-auto max-w-[1200px]">
+        <p class="eyebrow text-primary-strong" data-i18n="stories.eyebrow">Historias reales</p>
+        <h2 class="mt-4 max-w-[24ch] text-[clamp(1.9rem,3.5vw,3rem)] font-black leading-tight" data-i18n="stories.title">Proyectos que las comunidades mantienen funcionando</h2>
+        <div class="mt-12 grid gap-6 md:grid-cols-3">
+          <article class="group flex flex-col overflow-hidden rounded-3xl bg-card ring-1 ring-border">
+            <div class="relative aspect-[4/3] overflow-hidden bg-gradient-to-br from-secondary-strong to-primary-strong">
+              <img src="assets/fotos/kibera.jpg" alt="Niñas y niños en un punto de agua de WATERisLIFE en Kibera, Nairobi" data-i18n-attr="alt:kibera.alt" loading="lazy" class="size-full object-cover transition-transform duration-500 group-hover:scale-105" onerror="this.remove()">
+              <span class="absolute left-4 top-4 rounded-full bg-hero/80 px-3 py-1 text-[11px] font-black uppercase tracking-wider text-hero-foreground backdrop-blur" data-i18n="tag.kenya">Kenia</span>
+            </div>
+            <div class="flex flex-1 flex-col p-6">
+              <p class="text-3xl font-black text-hero" data-i18n="kibera.num">5.000+</p>
+              <p class="text-sm text-muted-foreground" data-i18n="kibera.unit">personas beneficiadas</p>
+              <h3 class="mt-4 text-lg font-black">Youth x WASH, Kibera</h3>
+              <p class="mt-2 flex-1 text-muted-foreground" data-i18n="kibera.text">Un grupo de jóvenes administra agua segura, baños y duchas como un negocio comunitario con energía solar.</p>
+              <button type="button" data-ask="¿Qué es el proyecto Youth x WASH en Kibera?" data-i18n-attr="data-ask:kibera.q" data-i18n="stories.ask" class="mt-5 self-start text-left text-sm font-bold text-primary-strong underline-offset-4 hover:underline">Lee la historia completa con Gota →</button>
+            </div>
+          </article>
+          <article class="group flex flex-col overflow-hidden rounded-3xl bg-card ring-1 ring-border">
+            <div class="relative aspect-[4/3] overflow-hidden bg-gradient-to-br from-primary-strong to-secondary">
+              <img src="assets/fotos/ecatepec.jpg" data-i18n-attr="alt:ecatepec.alt" alt="Niñas, niños y equipo de WATERisLIFE frente al sistema de agua de lluvia del jardín infantil" loading="lazy" class="size-full object-cover transition-transform duration-500 group-hover:scale-105" onerror="this.remove()">
+              <span class="absolute left-4 top-4 rounded-full bg-hero/80 px-3 py-1 text-[11px] font-black uppercase tracking-wider text-hero-foreground backdrop-blur" data-i18n="tag.mexico">México</span>
+            </div>
+            <div class="flex flex-1 flex-col p-6">
+              <p class="text-3xl font-black text-hero" data-i18n="ecatepec.num">500.000</p>
+              <p class="text-sm text-muted-foreground" data-i18n="ecatepec.unit">litros de agua de lluvia captados al año</p>
+              <h3 class="mt-4 text-lg font-black">Drops of Life, Ecatepec</h3>
+              <p class="mt-2 flex-1 text-muted-foreground" data-i18n="ecatepec.text">Un jardín infantil capta, filtra y guarda agua de lluvia, y así 1.200 personas tienen agua segura.</p>
+              <button type="button" data-ask="¿Qué es Drops of Life en Ecatepec, México?" data-i18n-attr="data-ask:ecatepec.q" data-i18n="stories.ask" class="mt-5 self-start text-left text-sm font-bold text-primary-strong underline-offset-4 hover:underline">Lee la historia completa con Gota →</button>
+            </div>
+          </article>
+          <article class="group flex flex-col overflow-hidden rounded-3xl bg-card ring-1 ring-border">
+            <div class="relative aspect-[4/3] overflow-hidden bg-gradient-to-br from-hero to-primary">
+              <img src="assets/fotos/vina-del-mar.jpg" data-i18n-attr="alt:vina.alt" alt="Voluntario de WATERisLIFE instala un filtro de balde junto a una vecina" loading="lazy" class="size-full object-cover transition-transform duration-500 group-hover:scale-105" onerror="this.remove()">
+              <span class="absolute left-4 top-4 rounded-full bg-hero/80 px-3 py-1 text-[11px] font-black uppercase tracking-wider text-hero-foreground backdrop-blur" data-i18n="tag.chile">Chile</span>
+            </div>
+            <div class="flex flex-1 flex-col p-6">
+              <p class="text-3xl font-black text-hero" data-i18n="vina.num">1.600</p>
+              <p class="text-sm text-muted-foreground" data-i18n="vina.unit">personas con agua segura en Reñaca Alto</p>
+              <h3 class="mt-4 text-lg font-black" data-i18n="vina.title">Filtros en Viña del Mar</h3>
+              <p class="mt-2 flex-1 text-muted-foreground" data-i18n="vina.text">400 filtros de balde, uno por familia, junto a la Municipalidad de Viña del Mar. Después de los incendios de 2024, volvieron con ayuda urgente.</p>
+              <button type="button" data-ask="¿Qué hicieron en Viña del Mar, Chile?" data-i18n-attr="data-ask:vina.q" data-i18n="stories.ask" class="mt-5 self-start text-left text-sm font-bold text-primary-strong underline-offset-4 hover:underline">Lee la historia completa con Gota →</button>
+            </div>
+          </article>
+        </div>
+        <ul class="mt-6 grid grid-cols-3 gap-3 md:gap-4" aria-label="Fotos de los proyectos" data-i18n-attr="aria-label:gallery.label">
+          <li class="aspect-square overflow-hidden rounded-2xl bg-muted"><img src="assets/fotos/galeria-2.jpg" data-i18n-attr="alt:gallery.2" alt="Abrazo entre una integrante del equipo y una joven de la comunidad" loading="lazy" class="size-full object-cover" onerror="this.remove()"></li>
+          <li class="aspect-square overflow-hidden rounded-2xl bg-muted"><img src="assets/fotos/galeria-3.jpg" data-i18n-attr="alt:gallery.3" alt="Jóvenes voluntarios con una bandera del World Cleanup Day" loading="lazy" class="size-full object-cover" onerror="this.remove()"></li>
+          <li class="aspect-square overflow-hidden rounded-2xl bg-muted"><img src="assets/fotos/galeria-4.jpg" data-i18n-attr="alt:gallery.4" alt="Equipo de WATERisLIFE y jóvenes de la comunidad frente a un muro con el logo" loading="lazy" class="size-full object-cover" onerror="this.remove()"></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Donar -->
+    <section id="donar" class="scroll-mt-16 bg-muted px-5 py-16 md:px-8 md:py-24">
+      <div class="mx-auto max-w-[1200px]">
+        <div class="max-w-2xl">
+          <p class="eyebrow text-primary-strong" data-i18n="donate.eyebrow">Dona</p>
+          <h2 class="mt-4 text-[clamp(1.9rem,3.5vw,3rem)] font-black leading-tight" data-i18n="donate.title">Ayuda a que más comunidades tengan agua que dure</h2>
+          <p class="mt-4 text-lg text-muted-foreground" data-i18n="donate.lead">Elige cómo ayudar. Todas las donaciones se hacen en waterislife.org.</p>
+        </div>
+        <div class="mt-12 grid gap-6 md:grid-cols-3">
+          <article class="flex flex-col rounded-3xl bg-card p-8 ring-1 ring-border">
+            <p class="eyebrow text-muted-foreground" data-i18n="once.eyebrow">Una vez</p>
+            <h3 class="mt-3 text-xl font-black" data-i18n="once.title">Donación única</h3>
+            <p class="mt-3 flex-1 text-muted-foreground" data-i18n="once.text">Apoya hoy los proyectos de agua, saneamiento e higiene liderados por las comunidades.</p>
+            <a data-donate href="https://waterislife.org/donate/" target="_blank" rel="noopener" class="btn-primary mt-8 self-start" data-i18n="once.cta">Donar ahora</a>
+          </article>
+          <article class="relative flex flex-col rounded-3xl bg-hero p-8 text-hero-foreground">
+            <span class="absolute right-6 top-6 rounded-full bg-primary px-3 py-1 text-[11px] font-black uppercase tracking-wider text-hero" data-i18n="monthly.badge">Mayor impacto</span>
+            <p class="eyebrow text-secondary" data-i18n="monthly.eyebrow">Cada mes</p>
+            <h3 class="mt-3 text-xl font-black" data-i18n="monthly.title">Donante mensual</h3>
+            <p class="mt-3 flex-1 text-hero-foreground/75" data-i18n="monthly.text">Un aporte constante permite planificar a largo plazo, que es justo lo que hace que un proyecto de agua no fracase.</p>
+            <a data-donate href="https://waterislife.org/donate/" target="_blank" rel="noopener" class="btn-primary mt-8 self-start" data-i18n="monthly.cta">Donar cada mes</a>
+          </article>
+          <article class="flex flex-col rounded-3xl bg-card p-8 ring-1 ring-border">
+            <p class="eyebrow text-muted-foreground" data-i18n="campaign.eyebrow">Campaña</p>
+            <h3 class="mt-3 text-xl font-black" data-i18n="campaign.title">Agua y dignidad en Kenia</h3>
+            <p class="mt-3 flex-1 text-muted-foreground" data-i18n="campaign.text">Busca llevar agua limpia y baños funcionales a más de 20.000 personas.</p>
+            <a data-donate href="https://waterislife.org/donate/" target="_blank" rel="noopener" class="btn-primary mt-8 self-start" data-i18n="campaign.cta">Apoyar la campaña</a>
+          </article>
+        </div>
+        <div class="mt-10 flex flex-col gap-4 rounded-2xl border border-border bg-card p-6 text-sm text-muted-foreground md:flex-row md:items-center md:justify-between">
+          <p data-i18n-html="transparency"><strong class="text-foreground">Transparencia:</strong> organización sin fines de lucro 501(c)(3) en Estados Unidos (EIN 93-3658629). Según su formulario 990, en 2025 el 98,6 % de sus gastos fue a programas de agua, saneamiento e higiene.</p>
+          <a data-financials href="https://waterislife.org/financials/" target="_blank" rel="noopener" class="shrink-0 font-bold text-primary-strong underline-offset-4 hover:underline" data-i18n="financials">Ver finanzas →</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bg-hero px-5 py-12 text-hero-foreground/70 md:px-8">
+    <div class="mx-auto flex max-w-[1200px] flex-col gap-6 md:flex-row md:items-center md:justify-between">
+      <div>
+        <p class="text-xl font-black text-hero-foreground">WATERisLIFE</p>
+        <p class="mt-2 text-sm" data-i18n="footer.tagline">Organización 501(c)(3) · Oficinas en Chile, Kenia y México</p>
+      </div>
+      <div class="flex flex-wrap items-center gap-6 text-sm">
+        <a data-contact href="mailto:info@waterislife.org" class="hover:text-hero-foreground">info@waterislife.org</a>
+        <a data-donate href="https://waterislife.org/donate/" target="_blank" rel="noopener" class="btn-primary !px-5 !py-2.5" data-i18n="donate">Donar</a>
+      </div>
+    </div>
+    <p class="mx-auto mt-8 max-w-[1200px] text-xs text-hero-foreground/40">© <span id="year">2026</span> WATERisLIFE. <span data-i18n="footer.credit">Asistente informativo de WATERisLIFE. Las donaciones se realizan únicamente en waterislife.org.</span></p>
+  </footer>
+
+  <!-- Botón flotante: oculto mientras se ve cualquier parte del chat; aparece después de pasarlo -->
+  <a href="#chat" id="chat-flotante" data-focus-chat class="fixed bottom-5 right-5 z-40 inline-flex pointer-events-none translate-y-24 opacity-0 items-center gap-2 rounded-full bg-primary px-5 py-3 text-sm font-black text-hero shadow-xl shadow-black/25 transition-[translate,opacity] duration-300 hover:bg-secondary" aria-hidden="true" tabindex="-1">
+    <svg class="size-5" viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16 2S6 13.5 6 20a10 10 0 0 0 20 0C26 13.5 16 2 16 2z"/></svg>
+    <span data-i18n="floating">Habla con Gota</span>
+  </a>
+
+  <script src="js/config.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/chat.js"></script>
+</body>
+</html>

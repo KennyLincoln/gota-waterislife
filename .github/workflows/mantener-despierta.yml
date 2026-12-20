@@ -1,0 +1,19 @@
+# Visita /salud cada 10 minutos para que la API gratuita de Render no se duerma
+# (se duerme tras 15 minutos sin visitas y tarda cerca de un minuto en despertar).
+# Usa la variable del repo GOTA_API_URL (Settings > Secrets and variables > Actions > Variables).
+# Un servicio despierto todo el mes usa ~744 de las 750 horas gratis de Render.
+name: Mantener despierta la API de Gota
+
+on:
+  schedule:
+    - cron: "*/10 * * * *"
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  visitar:
+    runs-on: ubuntu-latest
+    if: ${{ vars.GOTA_API_URL != '' }}
+    steps:
+      - run: curl --silent --show-error --max-time 90 --retry 2 "${{ vars.GOTA_API_URL }}/salud"
