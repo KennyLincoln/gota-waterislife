@@ -28,6 +28,6 @@ Python, FastAPI, LangChain, RAG, Gemini, HTML, Tailwind CSS y JavaScript. Este r
 
 ## Contacto
 
-Proyecto desarrollado por Kenny. Si quieres saber cómo se construyó, o necesitas una solución similar para tu organización, escríbeme por [LinkedIn](https://www.linkedin.com/in/klbs/).
+Proyecto desarrollado por Kenny en su práctica con WATERisLIFE. Si quieres saber cómo se construyó, o necesitas una solución similar para tu organización, escríbeme por [LinkedIn](https://www.linkedin.com/in/klbs/).
 
 © 2026 Kenny. Todos los derechos reservados. Este repositorio se comparte solo como muestra; no se autoriza copiar ni reutilizar su código sin permiso. Las fotos pertenecen a WATERisLIFE.
