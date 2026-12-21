@@ -25,7 +25,7 @@
 
     "hero.eyebrow": "WATERisLIFE · Safe water, together with communities",
     "hero.title": "Water is not a resource. It is life.",
-    "hero.lead": 'WATERisLIFE brings safe drinking water, toilets and hygiene to communities in Africa and Latin America, and stays so it all keeps working. <strong class="text-hero-foreground">Gota</strong> is your guide: it walks you through each project with official documents and shows you how to help.',
+    "hero.lead": 'WATERisLIFE brings safe drinking water to communities in Africa and Latin America. <strong class="text-hero-foreground">Gota</strong> is your guide: it walks you through each project with official documents and shows you how to help.',
     "hero.cta": "Chat with Gota",
     "hero.help": "I want to help",
     "hero.trust": "Gota answers with official WATERisLIFE documents and will never ask for payment details.",
