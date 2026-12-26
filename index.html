@@ -35,19 +35,26 @@
       --color-accent: oklch(95% .025 225);
       --color-border: oklch(88% .015 230);
       --color-card: oklch(100% 0 0);
+      --color-lang: oklch(72% .17 55);
     }
     @layer components {
       .eyebrow { @apply text-[11px] font-black uppercase tracking-[0.18em]; }
       .btn-primary { @apply inline-flex items-center justify-center gap-2 rounded-full bg-primary px-6 py-3 text-sm font-bold text-hero transition-colors hover:bg-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary; }
       .btn-ghost { @apply inline-flex items-center justify-center gap-2 rounded-full border border-white/30 px-6 py-3 text-sm font-bold text-hero-foreground transition-colors hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary; }
+      .lang-opt { @apply rounded-full px-3 py-1.5 text-xs font-black tracking-wider text-hero-foreground/70 transition-colors hover:text-hero-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lang; }
+      .lang-opt[aria-pressed="true"] { @apply bg-lang text-hero shadow-md shadow-black/20 hover:text-hero; }
+      .photo-credit { @apply pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/70 to-transparent px-3 pb-2 pt-6 text-[11px] font-bold leading-tight text-white/90; }
     }
+    /* El selector de idioma late unas veces al cargar para que se note. */
+    @keyframes lang-pulse { 0% { box-shadow: 0 0 0 0 oklch(72% .17 55 / .7) } 100% { box-shadow: 0 0 0 10px oklch(72% .17 55 / 0) } }
+    .lang-switch { animation: lang-pulse 1.6s ease-out 1s 3; }
     @keyframes gota-bounce { 0%, 80%, 100% { transform: translateY(0); opacity: .4 } 40% { transform: translateY(-4px); opacity: 1 } }
     .typing span { animation: gota-bounce 1.2s infinite ease-in-out; }
     .typing span:nth-child(2) { animation-delay: .15s; }
     .typing span:nth-child(3) { animation-delay: .3s; }
     @keyframes msg-in { from { opacity: 0; transform: translateY(6px) } to { opacity: 1; transform: none } }
     .msg-in { animation: msg-in .25s ease-out; }
-    @media (prefers-reduced-motion: reduce) { .typing span, .msg-in { animation: none; } }
+    @media (prefers-reduced-motion: reduce) { .typing span, .msg-in, .lang-switch { animation: none; } }
   </style>
 </head>
 
@@ -67,7 +74,10 @@
         <a href="#donar" class="transition-colors hover:text-hero-foreground" data-i18n="nav.help">Cómo ayudar</a>
       </nav>
       <div class="flex items-center gap-2">
-        <button id="lang-toggle" type="button" class="rounded-full border border-white/30 px-3 py-2 text-xs font-black tracking-wider text-hero-foreground transition-colors hover:bg-white/10" aria-label="Read in English" title="Read in English">EN</button>
+        <div id="lang-toggle" role="group" aria-label="Idioma / Language" class="lang-switch flex items-center gap-0.5 rounded-full border border-white/25 bg-white/5 p-1">
+          <button type="button" data-lang="es" lang="es" aria-pressed="true" title="Ver en español" class="lang-opt">ES</button>
+          <button type="button" data-lang="en" lang="en" aria-pressed="false" title="View in English" class="lang-opt">EN</button>
+        </div>
         <a data-donate href="https://waterislife.org/donate/" target="_blank" rel="noopener" class="btn-primary !px-5 !py-2.5" data-i18n="donate">Donar</a>
       </div>
     </div>
@@ -86,11 +96,12 @@
       </svg>
       <div class="pointer-events-none absolute -right-40 -top-40 size-[34rem] rounded-full bg-primary/15 blur-3xl" aria-hidden="true"></div>
 
+      <p class="absolute bottom-3 right-5 z-10 text-[11px] font-bold text-hero-foreground/70 md:right-8" data-i18n="photo.hero">Foto: WATERisLIFE</p>
       <div class="relative mx-auto grid max-w-[1200px] grid-cols-1 gap-10 px-5 pb-16 pt-12 md:px-8 md:pb-24 md:pt-20 lg:grid-cols-[1fr_minmax(0,34rem)] lg:items-center">
         <div class="min-w-0">
           <p class="eyebrow text-secondary" data-i18n="hero.eyebrow">WATERisLIFE · Agua segura junto a las comunidades</p>
           <h1 class="mt-5 max-w-[16ch] text-[clamp(2.35rem,5.5vw,4.5rem)] font-black leading-[1.02]" data-i18n="hero.title">El agua no es un recurso. Es vida.</h1>
-          <p class="mt-6 max-w-[48ch] text-lg leading-relaxed text-hero-foreground/85" data-i18n-html="hero.lead">WATERisLIFE lleva agua potable segura a comunidades de África y América Latina. <strong class="text-hero-foreground">Gota</strong> te guía: te cuenta cada proyecto con los documentos oficiales y te muestra cómo ayudar.</p>
+          <p class="mt-6 max-w-[48ch] text-lg leading-relaxed text-hero-foreground/85" data-i18n-html="hero.lead">WATERisLIFE lleva agua potable segura a comunidades de África y América Latina. <strong class="text-hero-foreground">Gota</strong> te guía: te cuenta cada proyecto y te muestra cómo ayudar.</p>
           <div class="mt-8 flex flex-wrap gap-3">
             <a href="#chat" data-focus-chat class="btn-primary"><span data-i18n="hero.cta">Conversar con Gota</span>
               <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
@@ -159,7 +170,8 @@
         <p class="eyebrow text-primary-strong" data-i18n="impact.eyebrow">Nuestro impacto</p>
         <h2 class="mt-4 max-w-[22ch] text-[clamp(1.9rem,3.5vw,3rem)] font-black leading-tight" data-i18n="impact.title">Lo que ya se logró junto a las comunidades</h2>
         <div class="relative mt-10 aspect-[4/3] overflow-hidden rounded-3xl bg-muted sm:aspect-[16/7] lg:aspect-[21/8]">
-          <img src="assets/fotos/impacto.jpg" alt="Una niña y su familia aprenden a usar un filtro de balde junto al equipo de WATERisLIFE" data-i18n-attr="alt:impact.photo" loading="lazy" class="size-full object-cover object-[50%_55%]" onerror="this.remove()">
+          <img src="assets/fotos/impacto.jpg" alt="Vecinas y vecinos de El Herrado inauguran su sistema de agua frente a la planta de WATERisLIFE" data-i18n-attr="alt:impact.photo" loading="lazy" class="size-full object-cover object-[50%_35%]" onerror="this.remove()">
+          <p class="photo-credit !px-5 !pb-3" data-i18n="photo.herrado">Agua x El Herrado · Acapetahua, Chiapas (México)</p>
         </div>
         <!-- Cifras: informes oficiales de WATERisLIFE -->
         <dl class="mt-6 grid gap-px overflow-hidden rounded-3xl bg-border sm:grid-cols-2 lg:grid-cols-4">
@@ -219,6 +231,7 @@
           <article class="group flex flex-col overflow-hidden rounded-3xl bg-card ring-1 ring-border">
             <div class="relative aspect-[4/3] overflow-hidden bg-gradient-to-br from-secondary-strong to-primary-strong">
               <img src="assets/fotos/kibera.jpg" alt="Niñas y niños en un punto de agua de WATERisLIFE en Kibera, Nairobi" data-i18n-attr="alt:kibera.alt" loading="lazy" class="size-full object-cover transition-transform duration-500 group-hover:scale-105" onerror="this.remove()">
+              <p class="photo-credit" data-i18n="photo.kibera">Youth x WASH · Kibera, Nairobi (Kenia)</p>
               <span class="absolute left-4 top-4 rounded-full bg-hero/80 px-3 py-1 text-[11px] font-black uppercase tracking-wider text-hero-foreground backdrop-blur" data-i18n="tag.kenya">Kenia</span>
             </div>
             <div class="flex flex-1 flex-col p-6">
@@ -232,6 +245,7 @@
           <article class="group flex flex-col overflow-hidden rounded-3xl bg-card ring-1 ring-border">
             <div class="relative aspect-[4/3] overflow-hidden bg-gradient-to-br from-primary-strong to-secondary">
               <img src="assets/fotos/ecatepec.jpg" data-i18n-attr="alt:ecatepec.alt" alt="Niñas, niños y equipo de WATERisLIFE frente al sistema de agua de lluvia del jardín infantil" loading="lazy" class="size-full object-cover transition-transform duration-500 group-hover:scale-105" onerror="this.remove()">
+              <p class="photo-credit" data-i18n="photo.ecatepec">Drops of Life · Ecatepec (México)</p>
               <span class="absolute left-4 top-4 rounded-full bg-hero/80 px-3 py-1 text-[11px] font-black uppercase tracking-wider text-hero-foreground backdrop-blur" data-i18n="tag.mexico">México</span>
             </div>
             <div class="flex flex-1 flex-col p-6">
@@ -245,6 +259,7 @@
           <article class="group flex flex-col overflow-hidden rounded-3xl bg-card ring-1 ring-border">
             <div class="relative aspect-[4/3] overflow-hidden bg-gradient-to-br from-hero to-primary">
               <img src="assets/fotos/vina-del-mar.jpg" data-i18n-attr="alt:vina.alt" alt="Voluntario de WATERisLIFE instala un filtro de balde junto a una vecina" loading="lazy" class="size-full object-cover transition-transform duration-500 group-hover:scale-105" onerror="this.remove()">
+              <p class="photo-credit" data-i18n="photo.vina">Filtros de balde · Viña del Mar (Chile)</p>
               <span class="absolute left-4 top-4 rounded-full bg-hero/80 px-3 py-1 text-[11px] font-black uppercase tracking-wider text-hero-foreground backdrop-blur" data-i18n="tag.chile">Chile</span>
             </div>
             <div class="flex flex-1 flex-col p-6">
@@ -257,9 +272,9 @@
           </article>
         </div>
         <ul class="mt-6 grid grid-cols-3 gap-3 md:gap-4" aria-label="Fotos de los proyectos" data-i18n-attr="aria-label:gallery.label">
-          <li class="aspect-square overflow-hidden rounded-2xl bg-muted"><img src="assets/fotos/galeria-2.jpg" data-i18n-attr="alt:gallery.2" alt="Abrazo entre una integrante del equipo y una joven de la comunidad" loading="lazy" class="size-full object-cover" onerror="this.remove()"></li>
-          <li class="aspect-square overflow-hidden rounded-2xl bg-muted"><img src="assets/fotos/galeria-3.jpg" data-i18n-attr="alt:gallery.3" alt="Jóvenes voluntarios con una bandera del World Cleanup Day" loading="lazy" class="size-full object-cover" onerror="this.remove()"></li>
-          <li class="aspect-square overflow-hidden rounded-2xl bg-muted"><img src="assets/fotos/galeria-4.jpg" data-i18n-attr="alt:gallery.4" alt="Equipo de WATERisLIFE y jóvenes de la comunidad frente a un muro con el logo" loading="lazy" class="size-full object-cover" onerror="this.remove()"></li>
+          <li class="aspect-square relative overflow-hidden rounded-2xl bg-muted"><img src="assets/fotos/galeria-2.jpg" data-i18n-attr="alt:gallery.2" alt="Familia de El Herrado brinda con vasos de agua potable" loading="lazy" class="size-full object-cover" onerror="this.remove()"><p class="photo-credit" data-i18n="photo.herrado">Agua x El Herrado · Acapetahua, Chiapas (México)</p></li>
+          <li class="aspect-square relative overflow-hidden rounded-2xl bg-muted"><img src="assets/fotos/galeria-3.jpg" data-i18n-attr="alt:gallery.3" alt="Jóvenes voluntarios con una bandera del World Cleanup Day" loading="lazy" class="size-full object-cover" onerror="this.remove()"><p class="photo-credit" data-i18n="photo.usafi">Usafi Boyz · Kibera, Nairobi (Kenia)</p></li>
+          <li class="aspect-square relative overflow-hidden rounded-2xl bg-muted"><img src="assets/fotos/galeria-4.jpg" data-i18n-attr="alt:gallery.4" alt="Equipo de WATERisLIFE y jóvenes de la comunidad frente a un muro con el logo" loading="lazy" class="size-full object-cover" onerror="this.remove()"><p class="photo-credit" data-i18n="photo.usafi">Usafi Boyz · Kibera, Nairobi (Kenia)</p></li>
         </ul>
       </div>
     </section>

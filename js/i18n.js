@@ -21,11 +21,16 @@
     "nav.stories": "Stories",
     "nav.help": "How to help",
     "donate": "Donate",
-    "lang.label": "Leer en español",
+    "photo.hero": "Photo: WATERisLIFE",
+    "photo.herrado": "Agua x El Herrado · Acapetahua, Chiapas (Mexico)",
+    "photo.kibera": "Youth x WASH · Kibera, Nairobi (Kenya)",
+    "photo.ecatepec": "Drops of Life · Ecatepec (Mexico)",
+    "photo.usafi": "Usafi Boyz · Kibera, Nairobi (Kenya)",
+    "photo.vina": "Bucket filters · Viña del Mar (Chile)",
 
     "hero.eyebrow": "WATERisLIFE · Safe water, together with communities",
     "hero.title": "Water is not a resource. It is life.",
-    "hero.lead": 'WATERisLIFE brings safe drinking water to communities in Africa and Latin America. <strong class="text-hero-foreground">Gota</strong> is your guide: it walks you through each project with official documents and shows you how to help.',
+    "hero.lead": 'WATERisLIFE brings safe drinking water to communities in Africa and Latin America. <strong class="text-hero-foreground">Gota</strong> is your guide: it walks you through each project and shows you how to help.',
     "hero.cta": "Chat with Gota",
     "hero.help": "I want to help",
     "hero.trust": "Gota answers with official WATERisLIFE documents and will never ask for payment details.",
@@ -45,7 +50,7 @@
     "science.text": "people in low- and middle-income countries lack safe drinking water.",
     "science.sub": "Twice what was previously estimated.",
     "science.source": "Source: Science, 2024",
-    "impact.photo": "A girl and her family learn to use a bucket filter with the WATERisLIFE team",
+    "impact.photo": "El Herrado residents open their water system in front of the WATERisLIFE plant",
     "impact.people": "People with safe water since 2020",
     "impact.countries": "Countries where it has worked",
     "impact.2025": "People reached in 2025, in 6 countries",
@@ -87,7 +92,7 @@
     "vina.text": "400 bucket filters, one per family, together with the City of Viña del Mar. After the 2024 wildfires, they came back with emergency aid.",
     "vina.q": "What did they do in Viña del Mar, Chile?",
     "gallery.label": "Project photos",
-    "gallery.2": "A hug between a team member and a young woman from the community",
+    "gallery.2": "A family in El Herrado toasts with glasses of safe drinking water",
     "gallery.3": "Young volunteers with a World Cleanup Day banner",
     "gallery.4": "The WATERisLIFE team and local youth in front of a wall with the logo",
 
@@ -156,12 +161,9 @@
         el.setAttribute(attr, traducir(clave, original(el, attr, el.getAttribute(attr) || "")));
       }
     });
-    const boton = document.getElementById("lang-toggle");
-    if (boton) {
-      boton.textContent = idioma === "en" ? "ES" : "EN";
-      boton.setAttribute("aria-label", idioma === "en" ? EN["lang.label"] : "Read in English");
-      boton.title = boton.getAttribute("aria-label");
-    }
+    document.querySelectorAll("#lang-toggle [data-lang]").forEach((b) => {
+      b.setAttribute("aria-pressed", String(b.dataset.lang === idioma));
+    });
   }
 
   function fijar(nuevo) {
@@ -179,6 +181,7 @@
 
   idioma = elegirInicial();
   aplicar();
-  const boton = document.getElementById("lang-toggle");
-  if (boton) boton.addEventListener("click", () => fijar(idioma === "en" ? "es" : "en"));
+  document.querySelectorAll("#lang-toggle [data-lang]").forEach((b) => {
+    b.addEventListener("click", () => { if (b.dataset.lang !== idioma) fijar(b.dataset.lang); });
+  });
 })();
